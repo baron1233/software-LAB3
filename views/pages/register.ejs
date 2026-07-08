@@ -1,0 +1,59 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/nav') %>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <!-- การ์ดสมัครสมาชิกสไตล์ Minimal -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-sm-5 bg-white">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold text-dark">REGISTER</h2>
+                    <p class="text-muted small">สร้างบัญชีผู้ใช้ใหม่เพื่อเริ่มต้นใช้งานแอปพลิเคชัน</p>
+                </div>
+
+                <form action="/register" method="POST">
+                    <!-- ช่องกรอกชื่อ -->
+                    <div class="mb-3">
+                        <label for="name" class="form-label text-secondary small fw-medium">ชื่อ-นามสกุล</label>
+                        <input type="text" class="form-control rounded-3 py-2" id="name" name="name" 
+                               value="<%= (typeof user !== 'undefined' && user.name) ? user.name : '' %>" 
+                               placeholder="กรอกชื่อของคุณ" required>
+                    </div>
+
+                    <!-- ช่องกรอกอีเมล -->
+                    <div class="mb-3">
+                        <label for="email" class="form-label text-secondary small fw-medium">อีเมล</label>
+                        <input type="email" class="form-control rounded-3 py-2" id="email" name="email" 
+                               value="<%= (typeof user !== 'undefined' && user.email) ? user.email : '' %>" 
+                               placeholder="example@domain.com" required>
+                    </div>
+
+                    <!-- ช่องกรอกรหัสผ่าน -->
+                    <div class="mb-3">
+                        <label for="password" class="form-label text-secondary small fw-medium">รหัสผ่าน</label>
+                        <input type="password" class="form-control rounded-3 py-2" id="password" name="password" 
+                               placeholder="กำหนดรหัสผ่านของคุณ" required>
+                    </div>
+
+                    <!-- ช่องยืนยันรหัสผ่าน -->
+                    <div class="mb-4">
+                        <label for="confirmPassword" class="form-label text-secondary small fw-medium">ยืนยันรหัสผ่านอีกครั้ง</label>
+                        <input type="password" class="form-control rounded-3 py-2" id="confirmPassword" name="confirmPassword" 
+                               placeholder="กรอกรหัสผ่านอีกครั้ง" required>
+                    </div>
+
+                    <!-- ปุ่มสมัครสมาชิก -->
+                    <button type="submit" class="btn btn-dark w-100 py-2.5 rounded-pill fw-medium mb-3">Register</button>
+                    
+                    <div class="text-center">
+                        <span class="text-muted small">มีบัญชีผู้ใช้อยู่แล้ว?</span>
+                        <a href="/login" class="text-dark small fw-bold text-decoration-none ms-1">เข้าสู่ระบบ</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

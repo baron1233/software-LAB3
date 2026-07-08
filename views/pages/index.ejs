@@ -1,0 +1,125 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/nav') %>
+
+<!-- ส่วนหัวของหน้าเว็บ (Hero Section) -->
+<div class="py-5 bg-light border-bottom">
+    <div class="container text-center py-4">
+        <!-- แสดงชื่อนิสิตแบบยอมรับโค้ด HTML เพื่อแสดงผลสีฟ้า -->
+        <h1 class="display-5 fw-bold mb-3">
+            <%- (typeof pageData !== 'undefined' && pageData.studentName) ? pageData.studentName : 'คลังผลงานนิสิต' %>
+        </h1>
+        <p class="lead text-secondary mx-auto mb-4" style="max-width: 600px;">
+            ยินดีต้อนรับสู่พื้นที่รวบรวมผลงานสร้างสรรค์และทดสอบการใช้งานแอปพลิเคชัน
+        </p>
+        
+        <!-- กล่องค้นหา -->
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="input-group input-group-lg shadow-sm">
+                    <input type="text" class="form-control" placeholder="ค้นหาบทความและวิดีโอที่นี่..." aria-label="Search">
+                    <button class="btn btn-primary" type="button">
+                        <i class="bi bi-search"></i> ค้นหา
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ส่วนเนื้อหาหลัก (Main Content) -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            
+            <!-- การ์ดที่ใส่สไลด์โชว์ 5 รูป (Carousel) ไว้ด้านในแทนรูปเดิม -->
+            <div class="card shadow-sm border-0 overflow-hidden mb-4">
+                
+                <div id="carouselExampleDark" class="carousel carousel-dark slide" data-bs-ride="carousel">
+                  <!-- ปุ่มขีดด้านล่าง 5 ปุ่ม -->
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                    <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                  </div>
+
+                  <!-- กล่องแสดงรูปภาพ 5 ภาพ -->
+                  <div class="carousel-inner">
+                    
+                    <!-- ภาพที่ 1 -->
+                    <div class="carousel-item active" data-bs-interval="4000">
+                      <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&h=500&q=80" class="d-block w-100" alt="Slide 1" style="max-height: 400px; object-fit: cover;">
+                      <div class="carousel-caption d-none d-md-block bg-white bg-opacity-75 rounded-3 p-2 mb-3 shadow-sm">
+                        <h6 class="fw-bold text-dark mb-0">Slide 1 - ทะเลหมอกและเทือกเขา</h6>
+                      </div>
+                    </div>
+
+                    <!-- ภาพที่ 2 -->
+                    <div class="carousel-item" data-bs-interval="4000">
+                      <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=1200&h=500&q=80" class="d-block w-100" alt="Slide 2" style="max-height: 400px; object-fit: cover;">
+                      <div class="carousel-caption d-none d-md-block bg-white bg-opacity-75 rounded-3 p-2 mb-3 shadow-sm">
+                        <h6 class="fw-bold text-dark mb-0">Slide 2 - ลำแสงในป่าลึก</h6>
+                      </div>
+                    </div>
+
+                    <!-- ภาพที่ 3 -->
+                    <div class="carousel-item" data-bs-interval="4000">
+                      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&h=500&q=80" class="d-block w-100" alt="Slide 3" style="max-height: 400px; object-fit: cover;">
+                      <div class="carousel-caption d-none d-md-block bg-white bg-opacity-75 rounded-3 p-2 mb-3 shadow-sm">
+                        <h6 class="fw-bold text-dark mb-0">Slide 3 - อุโมงค์ต้นไม้แสงทอง</h6>
+                      </div>
+                    </div>
+
+                    <!-- ภาพที่ 4 -->
+                    <div class="carousel-item" data-bs-interval="4000">
+                      <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1200&h=500&q=80" class="d-block w-100" alt="Slide 4" style="max-height: 400px; object-fit: cover;">
+                      <div class="carousel-caption d-none d-md-block bg-white bg-opacity-75 rounded-3 p-2 mb-3 shadow-sm">
+                        <h6 class="fw-bold text-dark mb-0">Slide 4 - ความยิ่งใหญ่ของเทือกเขา</h6>
+                      </div>
+                    </div>
+
+                    <!-- ภาพที่ 5 -->
+                    <div class="carousel-item" data-bs-interval="4000">
+                      <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&h=500&q=80" class="d-block w-100" alt="Slide 5" style="max-height: 400px; object-fit: cover;">
+                      <div class="carousel-caption d-none d-md-block bg-white bg-opacity-75 rounded-3 p-2 mb-3 shadow-sm">
+                        <h6 class="fw-bold text-dark mb-0">Slide 5 - ความสงบ ณ หุบเขาไกล</h6>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <!-- ปุ่มลูกศรซ้าย-ขวา -->
+                  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                  </button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                  </button>
+                </div>
+
+                <!-- ส่วนรายละเอียดด้านล่างสไลด์ -->
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="badge bg-primary me-2">ผลงานล่าสุด</span>
+                        <small class="text-muted">อัปเดตระบบ: 2026</small>
+                    </div>
+                    <h3 class="card-title fw-bold text-dark">บทความหรือโปรเจกต์แนะนำ</h3>
+                    <p class="card-text text-secondary">
+                        นี่คือพื้นที่สำหรับแสดงรายละเอียดการทำงาน คลังวิดีโอ หรือผลงานสร้างสรรค์ของคุณ คุณสามารถนำระบบนี้ไปเชื่อมต่อกับฐานข้อมูลเพื่อดึงข้อมูลมาลูปแสดงผลในอนาคตได้ครับ
+                    </p>
+                    <hr class="text-muted">
+                    <div class="d-flex justify-content-end">
+                        <a href="#" class="btn btn-outline-primary">ดูรายละเอียดเพิ่มเติม</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

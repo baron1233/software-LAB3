@@ -1,0 +1,121 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/nav') %>
+
+<div class="container my-5">
+    <!-- ส่วนหัวของหน้า Dashboard (ต้อนรับผู้ใช้) -->
+    <div class="row align-items-center mb-5 bg-white p-4 rounded-4 shadow-sm border-0">
+        <div class="col-md-8 text-center text-md-start">
+            <span class="badge bg-success-subtle text-success mb-2 px-3 py-2 rounded-pill fw-medium">Student Account Active</span>
+            <h1 class="fw-bold text-dark">ยินดีต้อนรับสู่แดชบอร์ดส่วนตัว</h1>
+            <p class="text-secondary mb-0">จัดการผลงาน ตรวจสอบสถิติ และสร้างสรรค์คอลเลกชันใหม่ของคุณได้ที่นี่</p>
+        </div>
+        <div class="col-md-4 text-center text-md-end mt-3 mt-md-0">
+            <!-- แสดงชื่อโปรไฟล์อย่างสวยงาม -->
+            <div class="d-inline-block text-start">
+                <h5 class="fw-bold text-dark mb-0">
+                    <%- (typeof pageData !== 'undefined' && pageData.studentName) ? pageData.studentName : 'Tanawat Pornsakda' %>
+                </h5>
+                <small class="text-muted">นิสิตคณะวิทยาศาสตร์</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- ส่วนสรุปสถิติ (Stats Counter Cards) -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <h6 class="text-secondary fw-semibold mb-0">วิดีโอของฉัน</h6>
+                    <div class="bg-light p-2 rounded-3 text-dark"><i class="bi bi-play-circle-fill"></i></div>
+                </div>
+                <h2 class="fw-bold text-dark mb-1">12</h2>
+                <span class="text-success small fw-medium"><i class="bi bi-arrow-up-short"></i> +3 วิดีโอสัปดาห์นี้</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <h6 class="text-secondary fw-semibold mb-0">คอลเลกชันสร้างสรรค์</h6>
+                    <div class="bg-light p-2 rounded-3 text-dark"><i class="bi bi-folder-fill"></i></div>
+                </div>
+                <h2 class="fw-bold text-dark mb-1">4</h2>
+                <span class="text-muted small">จัดระเบียบเนื้อหาแล้ว</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <h6 class="text-secondary fw-semibold mb-0">คะแนนชาเลนจ์สะสม</h6>
+                    <div class="bg-light p-2 rounded-3 text-dark"><i class="bi bi-trophy-fill text-warning"></i></div>
+                </div>
+                <h2 class="fw-bold text-dark mb-1">850</h2>
+                <span class="text-primary small fw-medium">ระดับ: Gold Member</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ส่วนแสดงรายการกิจกรรมหรือผลงานล่าสุด -->
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="fw-bold text-dark mb-0">รายการอัปโหลดล่าสุด</h4>
+                    <button class="btn btn-dark btn-sm rounded-pill px-3">+ เพิ่มผลงานใหม่</button>
+                </div>
+                
+                <!-- ตารางจำลองผลงานอย่างสวยงาม -->
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col" class="border-0">ชื่อวิดีโอ/ผลงาน</th>
+                                <th scope="col" class="border-0">หมวดหมู่</th>
+                                <th scope="col" class="border-0">สถานะการแสดงผล</th>
+                                <th scope="col" class="border-0 text-end">การจัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-light rounded p-2 me-3"><i class="bi bi-file-earmark-play-fill text-dark"></i></div>
+                                        <div>
+                                            <span class="fw-bold text-dark d-block">LAB3 Project - Demo Video</span>
+                                            <small class="text-muted">ขนาดไฟล์: 15.4 MB</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Web Application</td>
+                                <td><span class="badge bg-success-subtle text-success px-3 py-1.5 rounded-pill">สาธารณะ</span></td>
+                                <td class="text-end">
+                                    <button class="btn btn-light btn-sm rounded-circle me-1"><i class="bi bi-pencil-fill"></i></button>
+                                    <button class="btn btn-light btn-sm text-danger rounded-circle"><i class="bi bi-trash3-fill"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-light rounded p-2 me-3"><i class="bi bi-file-earmark-play-fill text-dark"></i></div>
+                                        <div>
+                                            <span class="fw-bold text-dark d-block">การทดสอบฟังก์ชัน EJS Engine</span>
+                                            <small class="text-muted">ขนาดไฟล์: 8.2 MB</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Tutorial</td>
+                                <td><span class="badge bg-warning-subtle text-warning px-3 py-1.5 rounded-pill">ร่าง (Draft)</span></td>
+                                <td class="text-end">
+                                    <button class="btn btn-light btn-sm rounded-circle me-1"><i class="bi bi-pencil-fill"></i></button>
+                                    <button class="btn btn-light btn-sm text-danger rounded-circle"><i class="bi bi-trash3-fill"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
